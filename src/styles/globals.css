@@ -40,10 +40,13 @@ body {
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: none;
 }
 
 #root {
   height: 100vh;
+  height: 100dvh;
   width: 100vw;
 }
 
