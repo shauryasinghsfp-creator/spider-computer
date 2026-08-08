@@ -980,9 +980,49 @@ input[type='range']::-webkit-slider-thumb:hover { transform: scale(1.2); }
   .topbar-stats { display: none; }
   .radar-disc { width: 260px; height: 260px; }
 }
+
 @media (max-width: 600px) {
-  .app-main { padding: 12px; }
-  .brand { font-size: 12px; }
-  .map-wrap { height: 340px; }
-  .suit-stage { min-height: 360px; }
+  .app-main { padding: 10px; }
+  .brand { font-size: 11px; gap: 8px; }
+  .brand .badge { width: 28px; height: 28px; font-size: 15px; }
+  .brand div div { display: none; } /* hide tagline on tiny screens */
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .topbar-actions { gap: 6px; }
+  .hud-btn { padding: 8px 10px; font-size: 10px; }
+  .panic-btn { padding: 8px 12px; font-size: 10px; }
+  .tabnav { padding: 10px 12px; gap: 6px; }
+  .tab { padding: 9px 12px; font-size: 10px; }
+  .map-wrap { height: 320px; }
+  .suit-stage { min-height: 320px; }
+  .radar-stage { height: 320px; }
+  .radar-disc { width: 220px; height: 220px; }
+  .target-list { max-height: 320px; }
+  .scanner { max-height: 280px; }
+  .panel-title { font-size: 11px; padding: 12px 14px; }
+  .formula-name { font-size: 17px; }
+  .gauge { width: 120px; height: 120px; }
+  .dispatch-log { font-size: 11px; }
+  .footer { font-size: 9px; padding: 12px; }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .app-main { padding: 8px; }
+  .topbar-actions .hud-btn { display: none; } /* hide CRT toggle on tiny screens */
+  .radar-disc { width: 190px; height: 190px; }
+  .alert-level { width: 36px; height: 36px; font-size: 9px; }
+  .alert-info .t { font-size: 11px; }
+  .panic-doc { padding: 20px 16px; }
+  .panic-doc h1 { font-size: 17px; }
+  .panic-player { flex-wrap: wrap; gap: 10px; padding: 12px; }
+  .panic-player .eq-bars { flex-basis: 100%; order: 3; }
+}
+
+/* Touch-friendly: disable sticky hover on touch devices */
+@media (hover: none) {
+  .tab:hover, .hud-btn:hover, .panic-btn:hover, .threat-chip:hover,
+  .alert-card:hover, .preset-btn:hover, .mode-btn:hover, .target-row:hover,
+  .suit-part:hover, .panic-close:hover {
+    transform: none;
+  }
 }

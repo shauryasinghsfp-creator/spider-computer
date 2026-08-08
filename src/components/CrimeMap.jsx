@@ -72,10 +72,14 @@ export default function CrimeMap() {
   const [dispatch, setDispatch] = useState('');
   const lineIdx = useRef(0);
 
-  // Init map
+// Init map
   useEffect(() => {
     if (!mapRef.current) {
-      const map = L.map(mapEl.current, { zoomControl: false }).setView([40.7128, -74.006], 10);
+      const map = L.map(mapEl.current, {
+        zoomControl: false,
+        tap: true,
+        tapTolerance: 15,
+      }).setView([40.7128, -74.006], 10);
       L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; OpenStreetMap &copy; CARTO',
         subdomains: 'abcd',
