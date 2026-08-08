@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider Computer | Personal Mission HQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Web particle canvas -->
+  <canvas id="webCanvas"></canvas>
+
+  <!-- ===== SIDEBAR (Task Assistant) ===== -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="spidey-ai-avatar">🕷️</div>
+      <h2>Spidey&nbsp;AI</h2>
+      <button id="closeSidebar" class="icon-btn">✕</button>
+    </div>
+    <div class="ai-chat" id="aiChat">
+      <div class="ai-msg bot">Hey champ! 🕸️ I'm here when you're stuck. Click the buttons below or type your task.</div>
+    </div>
+    <div class="ai-quick">
+      <button class="ai-q" data-q="I'm stuck, give me a confidence boost">💪 Boost me</button>
+      <button class="ai-q" data-q="Help me plan my day">📅 Plan my day</button>
+      <button class="ai-q" data-q="Give me a study tip">📚 Study tip</button>
+      <button class="ai-q" data-q="Suggest a STEM project for me">🔬 STEM idea</button>
+    </div>
+    <div class="ai-input">
+      <input id="aiInput" type="text" placeholder="Ask Spidey for help..." />
+      <button id="aiSend" class="icon-btn">➤</button>
+    </div>
+  </aside>
+  <div id="sidebarOverlay" class="overlay"></div>
+
+  <!-- ===== HUD TOP BAR ===== -->
+  <header class="hud">
+    <div class="hud-logo"><span class="spider-badge">🕷️</span> SPIDER COMPUTER</div>
+    <div class="hud-stats">
+      <div class="hud-stat"><span class="label">CLOCK</span><span id="clock">--:--</span></div>
+      <div class="hud-stat"><span class="label">MISSION</span><span id="mission">READY</span></div>
+      <div class="hud-stat"><span class="label">POWER</span><span id="power">100%</span></div>
+    </div>
+    <button id="openSidebar" class="hud-btn">🤖 Assistant</button>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">WITH GREAT<br /><span>POWER</span></h1>
+      <p class="hero-sub">Comes great responsibility. Your personal Spider Computer mission HQ is ready.</p>
+      <div class="hero-cta">
+        <a href="#stem" class="btn primary">🕸️ STEM Projects</a>
+        <a href="#body3d" class="btn ghost">🧍 My Body</a>
+      </div>
+    </div>
+    <div class="hero-spiderman">
+      <div class="spidey-body"></div>
+      <div class="web-line"></div>
+    </div>
+    <div class="scroll-hint">SCROLL ➜</div>
+  </section>
+
+  <!-- ===== STEM PROJECTS ===== -->
+  <section id="stem" class="section stem-section">
+    <div class="section-head">
+      <h2 class="section-title">🕷️ STEM PROJECTS</h2>
+      <div class="progress-wrap">
+        <span>Overall Progress</span>
+        <div class="progress-bar"><div id="stemProgress" class="progress-fill"></div></div>
+        <span id="stemProgressText">0%</span>
+      </div>
+    </div>
+
+    <div class="stem-grid" id="stemGrid">
+      <!-- Projects injected by JS -->
+    </div>
+  </section>
+
+  <!-- ===== 3D BODY ===== -->
+  <section id="body3d" class="section body-section">
+    <div class="section-head">
+      <h2 class="section-title">🧍 MY 3D MODE</h2>
+      <p class="section-sub">Input your daily stats — your 3D self adapts. Rotate with your mouse!</p>
+    </div>
+    <div class="body-container">
+      <div class="body-stage">
+        <div class="hud-tag top-tag">DAILY SNAPSHOT</div>
+        <div id="body3d" class="figure">
+          <!-- 3D body built via JS -->
+        </div>
+        <div class="hud-tag bottom-tag" id="bodyStatus">LOADING...</div>
+      </div>
+      <div class="body-controls">
+        <label>Workout <span id="vWorkout">5</span>/10
+          <input id="workout" type="range" min="0" max="10" value="5" />
+        </label>
+        <label>Sleep <span id="vSleep">7</span>/10
+          <input id="sleep" type="range" min="0" max="10" value="7" />
+        </label>
+        <label>Mood <span id="vMood">8</span>/10
+          <input id="mood" type="range" min="0" max="10" value="8" />
+        </label>
+        <label>Energy <span id="vEnergy">6</span>/10
+          <input id="energy" type="range" min="0" max="10" value="6" />
+        </label>
+        <label>Hydration <span id="vHydration">5</span>💧
+          <input id="hydration" type="range" min="0" max="10" value="5" />
+        </label>
+        <button id="resetBody" class="btn ghost small">↺ Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">🕷️ SPIDER COMPUTER — PERSONAL MISSION HQ • BUILT WITH POWER & RESPONSIBILITY</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
