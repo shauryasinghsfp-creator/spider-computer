@@ -178,7 +178,7 @@ function updateOverallProgress() {
 let bodyDrag = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
 function renderBody(animateRotate = true) {
-  const figure = $('#body3d');
+  const figure = $('#figure3d');
   const b = state.body;
   const status = [];
   if (b.workout >= 8) status.push('💪 STRONG');
@@ -230,8 +230,10 @@ function renderBody(animateRotate = true) {
 
 // Mouse drag rotation
 const stage = $('.body-stage');
+const figure = $('#figure3d');
 let dragging = false;
-stage.addEventListener('mousedown', (e) => { dragging = true; bodyDrag.x = e.clientX; bodyDrag.y = e.clientY; });
+figure.classList.add('idle');
+stage.addEventListener('mousedown', (e) => { dragging = true; figure.classList.remove('idle'); bodyDrag.x = e.clientX; bodyDrag.y = e.clientY; });
 document.addEventListener('mousemove', (e) => {
   if (!dragging) return;
   bodyDrag.targetX += (e.clientX - bodyDrag.x) * 0.5;
